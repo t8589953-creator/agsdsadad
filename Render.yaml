@@ -1,0 +1,11 @@
+services:
+  - type: worker          # Background Worker — ما ينام أبداً على عكس Web Service
+    name: music-bot
+    env: node
+    region: frankfurt     # أقرب region للسعودية والخليج
+    plan: free            # تقدر تغيره لـ starter ($7/شهر) للأداء الأحسن
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: TOKEN
+        sync: false       # تحطه يدوياً في Dashboard الـ Render
